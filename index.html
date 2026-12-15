@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>乐企接入文档</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="stylesheet" href="assets/vue.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.$docsify = {
+      name: "乐企接入文档",
+      repo: "https://gitcode.com/dyenigma/leqidoc",
+      loadSidebar: "sidebar.md",
+      subMaxLevel: 3,
+      auto2top: true,
+      homepage: "README.md",
+      search: {
+        maxAge: 3600000,
+        paths: "auto",
+        placeholder: "搜索接口或字段",
+        noData: "没有匹配的内容",
+        depth: 3
+      }
+    }
+  </script>
+  <script src="assets/docsify.min.js"></script>
+  <script src="assets/search.min.js"></script>
+  <script src="assets/prism-json.min.js"></script>
+  <script src="assets/docsify-copy-code.min.js"></script>
+</body>
+</html>
