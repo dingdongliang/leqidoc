@@ -1,6 +1,6 @@
 # 乐企接入文档
 
-外部系统对接乐企开放平台、税务共享通道时看这里。点下面分册里的文件名即可阅读，GitCode 会把 Markdown 渲染成页面。
+外部系统对接乐企开放平台、税务共享通道时看这里。阅读站在 [https://dingdongliang.github.io/leqidoc/](https://dingdongliang.github.io/leqidoc/)，左侧分册可切换，页内可搜索接口代码和字段名。
 
 文档源是 Markdown。业务仓库重新生成接入文档后，在本仓库执行 `./sync-from-solid-boot.sh`，提交并推送到 `main`，刷新本页即为最新版。
 
@@ -18,4 +18,4 @@
 
 ## 怎么看
 
-打开本仓库首页，从上面的分册表点进对应文件。GitCode 代码仓没有「服务 → Pages」，不能把 `index.html` 发布成独立网站。`index.html` 是 Docsify 阅读页，需要单独的静态网站托管才能当站点打开。
+打开 [https://dingdongliang.github.io/leqidoc/](https://dingdongliang.github.io/leqidoc/)。站点从本仓库 `main` 分支的根目录发布，入口是 `index.html`。推送到 `main` 后，GitHub 会自动更新站点。

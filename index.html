@@ -9,7 +9,10 @@
 <body>
   <div id="app"></div>
   <script>
+    var docBase = location.pathname.replace(/index\.html$/, "")
+    if (!docBase.endsWith("/")) docBase += "/"
     window.$docsify = {
+      basePath: docBase,
       name: "乐企接入文档",
       repo: "https://gitcode.com/dyenigma/leqidoc",
       loadSidebar: "sidebar.md",
