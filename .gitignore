@@ -3,3 +3,4 @@
 .idea/
 .vscode/
 *.log
+sync-from-solid-boot.sh
