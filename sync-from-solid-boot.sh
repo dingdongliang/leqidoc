@@ -19,19 +19,20 @@ src = Path(sys.argv[1])
 dst = Path(sys.argv[2])
 
 copies = {
-    "乐企开放平台接入总册.md": "overview.md",
-    "开票接入文档.md": "issue.md",
-    "用票接入文档.md": "usage.md",
-    "税务共享通道接入文档.md": "channel.md",
-    "swgx.md": "swgx.md",
+    "乐企开放平台接入总册.md": "总册.md",
+    "开票接入文档.md": "开票文档.md",
+    "用票接入文档.md": "用票文档.md",
+    "税务共享通道接入文档.md": "税务共享通道文档.md",
+    "swgx.md": "税务共享文档.md",
 }
 
 replacements = {
-    "overview.md": [
-        ("(../generated/issue.md)", "(issue.md)"),
-        ("(../generated/usage.md)", "(usage.md)"),
-        ("(platform-overview.md)", "(overview.md)"),
-        ("[platform-overview.md](overview.md)", "[总册](overview.md)"),
+    "总册.md": [
+        ("[issue.md](../generated/issue.md)", "[开票文档](开票文档.md)"),
+        ("[usage.md](../generated/usage.md)", "[用票文档](用票文档.md)"),
+        ("[swgx.md](swgx.md)", "[税务共享文档](税务共享文档.md)"),
+        ("(platform-overview.md)", "(总册.md)"),
+        ("[platform-overview.md](总册.md)", "[总册](总册.md)"),
         (
             "申报接口字段与示例以 [reference/](../reference/) 各分册为准；公共能力在「乐企申报公共能力」分册，税种专属接口在对应税种分册。",
             "申报接口字段与示例以各税种分册为准。申报分册尚未纳入本站。",
@@ -41,22 +42,26 @@ replacements = {
         ("- 申报公共：[declare-pub.md](../generated/declare-pub.md)\n- 企税月季报：[declare-cit-period.md](../generated/declare-cit-period.md)\n",
          "- 申报：尚未纳入本站\n"),
     ],
-    "issue.md": [
-        ("(../src/platform-overview.md#2-请求信封)", "(overview.md#2-请求信封及发送邮件说明)"),
-        ("(../src/platform-overview.md)", "(overview.md)"),
+    "开票文档.md": [
+        ("(../src/platform-overview.md#2-请求信封)", "(总册.md#2-请求信封及发送邮件说明)"),
+        ("(../src/platform-overview.md)", "(总册.md)"),
     ],
-    "usage.md": [
-        ("(../src/platform-overview.md#2-请求信封)", "(overview.md#2-请求信封及发送邮件说明)"),
-        ("(../src/platform-overview.md)", "(overview.md)"),
+    "用票文档.md": [
+        ("(../src/platform-overview.md#2-请求信封)", "(总册.md#2-请求信封及发送邮件说明)"),
+        ("(../src/platform-overview.md)", "(总册.md)"),
     ],
-    "channel.md": [
-        ("(qdskd-overview.md)", "(channel.md)"),
-        ("[qdskd-overview.md](channel.md)", "[本文](channel.md)"),
+    "税务共享通道文档.md": [
+        ("(qdskd-overview.md)", "(税务共享通道文档.md)"),
+        ("[qdskd-overview.md](税务共享通道文档.md)", "[本文](税务共享通道文档.md)"),
+        ("[issue.md](issue.md)", "[开票文档](开票文档.md)"),
+        ("[usage.md](usage.md)", "[用票文档](用票文档.md)"),
+        ("[swgx.md](swgx.md)", "[税务共享文档](税务共享文档.md)"),
+        ("| **联用认证** |", "| **税务共享文档** |"),
         ("| **申报** | [reference/](../reference/) | 按税种分册；`ywlx` 传乐企官方申报码 |",
          "| **申报** | 尚未纳入 | 按税种分册；`ywlx` 传乐企官方申报码 |"),
     ],
-    "swgx.md": [
-        ("(platform-overview.md#3-加解密)", "(overview.md#3-加解密)"),
+    "税务共享文档.md": [
+        ("(platform-overview.md#3-加解密)", "(总册.md#3-加解密)"),
     ],
 }
 
@@ -66,7 +71,7 @@ for origin, name in copies.items():
         if old not in text:
             raise SystemExit(f"{name} 缺少预期片段，生成文档结构变了：{old[:80]}")
         text = text.replace(old, new)
-    if name == "overview.md" and text.startswith("## "):
+    if name == "总册.md" and text.startswith("## "):
         text = text[1:]
     (dst / name).write_text(text, encoding="utf-8")
     print(f"{origin} -> {name}")
